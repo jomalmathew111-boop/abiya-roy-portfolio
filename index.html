@@ -1,158 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abiya Roy | DHA Licensed Physiotherapist | CPD Portfolio</title>
-<meta name="description" content="CPD and certifications portfolio of Abiya Roy, DHA Licensed Physiotherapist in Dubai. Musculoskeletal and sports rehabilitation, women's health, stroke rehabilitation.">
+<title>Abiya Roy | DHA Licensed Physiotherapist | Dubai</title>
+<meta name="description" content="Portfolio of Abiya Roy, DHA Licensed Physiotherapist in Dubai. Musculoskeletal and sports rehabilitation, dry needling, antenatal and postnatal care, stroke rehabilitation. Full career history and CPD certificates.">
+<script>
+  /* Apply saved colour mode before the page paints. Default is light. */
+  (function () {
+    var t = "light";
+    try { if (localStorage.getItem("ar-theme") === "dark") t = "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.classList.add("js");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #12303a;
-    --muted: #5b6f76;
-    --brand: #0f4c5c;
-    --accent: #0e8a7d;
-    --gold: #b7862c;
-    --bg: #f6f4ef;
-    --card: #ffffff;
-    --line: #e3dfd6;
+  :root, [data-theme="light"] {
+    --bg: #f7f4ee; --surface: #ffffff; --surface-2: #f0ece3;
+    --ink: #10272e; --muted: #5a6b70; --line: #e4dfd4;
+    --brand: #0b4a57; --accent: #0e8a7d; --gold: #a97a22; --gold-soft: #f6ecd6;
+    --tag: #eaf2f0; --nav: rgba(247,244,238,.86);
+    --hero-a: #0b4a57; --hero-b: #08323c;
+    --shadow: 0 10px 30px rgba(16,39,46,.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0a1519; --surface: #11222a; --surface-2: #162b34;
+    --ink: #e8f0ee; --muted: #9db1b4; --line: #21383f;
+    --brand: #7fd6c8; --accent: #4cc7b6; --gold: #e2ba6a; --gold-soft: #33290f;
+    --tag: #183039; --nav: rgba(10,21,25,.86);
+    --hero-a: #0f2a32; --hero-b: #0a1a1f;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 Manrope, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    transition: background .3s, color .3s;
   }
   a { color: var(--accent); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.01em; }
+  h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.015em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
-  /* Header */
-  header { background: var(--brand); color: #fff; padding: 56px 0 88px; }
-  .id { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-  .mono {
-    width: 84px; height: 84px; border-radius: 50%;
-    background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.45);
-    display: grid; place-items: center;
-    font: 600 30px Georgia, serif; letter-spacing: 1px; flex: none;
+  /* Scroll progress + nav */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); z-index: 60; }
+  nav.top {
+    position: sticky; top: 0; z-index: 50; background: var(--nav);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  header h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.1; }
-  .role { margin: 8px 0 0; font-size: 18px; opacity: .95; }
-  .focus { margin: 4px 0 0; opacity: .8; }
-  .licence {
-    display: inline-block; margin-top: 20px; padding: 6px 14px;
-    border: 1px solid rgba(255,255,255,.5); border-radius: 999px; font-size: 14px;
+  nav.top .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .brandmark { font: 600 20px Fraunces, Georgia, serif; color: var(--ink); text-decoration: none; flex: none; }
+  .brandmark span { color: var(--gold); }
+  .navlinks { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .navlinks::-webkit-scrollbar { display: none; }
+  .navlinks a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
   }
-  .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .navlinks a:hover { color: var(--ink); }
+  .navlinks a[aria-current="true"] { background: var(--tag); color: var(--brand); }
+  #themeBtn {
+    flex: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    font: 600 13px Manrope, sans-serif; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
+  }
+  #themeBtn svg { width: 16px; height: 16px; }
+  [data-theme="light"] #themeBtn .sun, [data-theme="dark"] #themeBtn .moon { display: none; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; padding: 64px 0 104px; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.5fr .8fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e2ba6a; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #5fe0b0; box-shadow: 0 0 0 4px rgba(95,224,176,.2); }
+  .hero h1 { margin: 14px 0 6px; font-size: clamp(40px, 6.4vw, 68px); line-height: 1.02; }
+  .hero .role { font-size: clamp(18px, 2.2vw, 22px); margin: 0; font-weight: 600; }
+  .hero .focus { margin: 10px 0 0; opacity: .82; max-width: 560px; }
+  .idrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(255,255,255,.35); }
+  .pill.gold { border-color: #e2ba6a; color: #f3d99b; }
+  .pill button { font: 600 12px Manrope, sans-serif; color: inherit; background: rgba(255,255,255,.12); border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .btn {
-    display: inline-block; padding: 10px 18px; border-radius: 8px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    background: #fff; color: var(--brand); border: 1px solid #fff;
+    display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 1px solid rgba(255,255,255,.5); color: #fff; transition: transform .15s, background .15s;
   }
-  .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
-  .btn:hover { opacity: .9; }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.1); }
+  .btn.primary { background: #e2ba6a; border-color: #e2ba6a; color: #10272e; }
+  .btn.primary:hover { background: #ecc983; }
+
+  /* Physiotherapy background art in the hero */
+  .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero-art .w { stroke: #fff; opacity: .13; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .hero-art .g { stroke: #e2ba6a; opacity: .4; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .hero-art .dot { fill: #e2ba6a; opacity: .55; }
+  .hero-art .sweep { stroke-dasharray: 4 8; animation: sweep 3s linear infinite; }
+  @keyframes sweep { to { stroke-dashoffset: -48; } }
+
+  /* Photo frame: stays blank until PROFILE_PHOTO is set in the script below */
+  .photo { position: relative; aspect-ratio: 4 / 5; max-width: 320px; width: 100%; justify-self: end; }
+  .photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid #e2ba6a; border-radius: 24px; }
+  .photo .frame {
+    position: relative; height: 100%; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center;
+  }
+  .photo .frame span { font: 600 64px Fraunces, Georgia, serif; color: rgba(255,255,255,.55); letter-spacing: 2px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  /* Contact cards (used in the hero and in the contact section) */
+  .cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cgrid a {
+    display: block; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.05); color: #fff; text-decoration: none; transition: background .15s, transform .15s;
+  }
+  .cgrid a:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+  .cgrid small { display: block; color: #e2ba6a; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+  .cgrid b { font-size: 15px; word-break: break-word; }
+  .hero .cgrid { grid-column: 1 / -1; }
 
   /* Stats */
-  .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-    margin-top: -48px;
-  }
-  .stat {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px; box-shadow: 0 6px 20px rgba(18,48,58,.06);
-  }
-  .stat b { display: block; font: 600 30px Georgia, serif; color: var(--brand); line-height: 1.1; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -52px; position: relative; z-index: 2; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .stat b { display: block; font: 600 32px Fraunces, Georgia, serif; color: var(--brand); line-height: 1.1; }
   .stat span { color: var(--muted); font-size: 14px; }
 
   /* Sections */
-  section { padding: 56px 0 0; }
-  h2 { font-size: 28px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
-  .summary { max-width: 820px; font-size: 17px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  section { padding: 72px 0 0; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 6px 0 10px; line-height: 1.15; }
+  .lead { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
+  .about p.sum { font-size: 17.5px; margin: 0 0 16px; }
+  .facts { margin: 0; }
+  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .facts div:first-child { border-top: 0; padding-top: 0; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+
+  /* Journey timeline */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  details.tl { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 14px; transition: border-color .2s, box-shadow .2s; }
+  details.tl::before {
+    content: ""; position: absolute; left: -30px; top: 26px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  details.tl.now::before { border-color: var(--gold); box-shadow: 0 0 0 5px var(--gold-soft); }
+  details.tl[open] { border-color: var(--accent); box-shadow: var(--shadow); }
+  details.tl summary { list-style: none; cursor: pointer; padding: 18px 52px 18px 22px; position: relative; }
+  details.tl summary::-webkit-details-marker { display: none; }
+  details.tl summary::after {
+    content: ""; position: absolute; right: 24px; top: 28px; width: 9px; height: 9px;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s;
+  }
+  details.tl[open] summary::after { transform: rotate(-135deg); }
+  .tl-when { display: block; font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+  .tl-title { display: block; font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .tl-org { display: block; color: var(--muted); font-size: 14.5px; }
+  .badge { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); vertical-align: middle; }
+  .tl-body { padding: 0 22px 20px; font-size: 15px; }
+  .tl-body ul { margin: 0; padding-left: 20px; }
+  .tl-body li { margin-bottom: 8px; }
+  .tl-body li::marker { color: var(--accent); }
+
+  /* Expertise tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tabs button, .filters button {
+    font: 600 14px Manrope, sans-serif; cursor: pointer; padding: 8px 15px; border-radius: 999px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line); transition: background .15s, color .15s;
+  }
+  .tabs button[aria-selected="true"], .filters button[aria-pressed="true"] { background: var(--brand); color: var(--bg); border-color: var(--brand); }
+  #skillPanel { min-height: 96px; }
+  .grp { margin-bottom: 24px; }
+  .grp:last-child { margin-bottom: 0; }
+  .grp h3 { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
   .chip {
-    background: #fff; border: 1px solid var(--line); border-radius: 999px;
-    padding: 6px 14px; font-size: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px;
+    font-size: 15px; font-weight: 600; animation: pop .35s both;
   }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* Filters */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .filters button {
-    font: inherit; font-size: 14px; cursor: pointer;
-    padding: 8px 14px; border-radius: 999px;
-    background: #fff; color: var(--ink); border: 1px solid var(--line);
+  /* Credentials */
+  .lic { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 36px; }
+  .lic div { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px 16px; font-weight: 600; font-size: 15px; }
+  .lic small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
+  h3.sub { font: 600 22px Fraunces, Georgia, serif; margin: 0 0 6px; }
+  .tools { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; margin-bottom: 18px; }
+  #search {
+    width: 100%; font: 500 15px Manrope, sans-serif; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px;
   }
-  .filters button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-
-  /* Cards */
+  #search::placeholder { color: var(--muted); }
+  .years { display: flex; gap: 10px; align-items: flex-end; height: 74px; }
+  .years button { background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; font: 600 12px Manrope, sans-serif; color: var(--muted); }
+  .years i { display: block; width: 30px; border-radius: 6px 6px 2px 2px; background: var(--tag); border: 1px solid var(--line); transition: background .15s; }
+  .years button:hover i { background: var(--accent); }
+  .years button[aria-pressed="true"] { color: var(--ink); }
+  .years button[aria-pressed="true"] i { background: var(--gold); border-color: var(--gold); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  #resultNote { color: var(--muted); font-size: 14px; margin: 10px 0 18px; }
+  #resultNote button { font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; padding: 0; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
   .cert {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px; display: flex; flex-direction: column;
-    border-top: 4px solid var(--accent);
+    background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px;
+    padding: 20px; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; animation: pop .35s both;
   }
+  .cert:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .cert.dha { border-top-color: var(--gold); }
-  .cert .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .cert h3 { margin: 6px 0 6px; font-size: 18px; line-height: 1.3; }
+  .cert .cat { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .cert h3 { margin: 6px 0; font-size: 17.5px; line-height: 1.3; }
   .cert .prov { margin: 0; color: var(--muted); font-size: 14.5px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-  .tag { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: #eef3f2; }
-  .tag.credit { background: #e3f3f0; color: #0a6a60; font-weight: 600; }
-  .tag.gold { background: #f8efd9; color: #7a5712; font-weight: 600; }
+  .tag { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--tag); }
+  .tag.credit { color: var(--accent); font-weight: 700; }
+  .tag.gold { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
   .ref { font-size: 13px; color: var(--muted); margin: 0 0 14px; word-break: break-word; }
-  .links { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14.5px; font-weight: 600; }
+  .links { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14.5px; font-weight: 700; }
   .links a { text-decoration: none; }
   .links a:hover { text-decoration: underline; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
 
-  /* Experience */
-  .two { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
-  .job { padding: 16px 0; border-top: 1px solid var(--line); }
-  .job:first-child { border-top: 0; padding-top: 0; }
-  .job h3 { margin: 0; font-size: 17px; }
-  .job .when { color: var(--muted); font-size: 14px; }
-  .job p { margin: 6px 0 0; font-size: 15px; }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .panel h3 { margin: 0 0 6px; font-size: 16px; }
-  .panel p { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
-  .panel p:last-child { margin-bottom: 0; }
+  /* Education */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 17px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 15px; }
+  .card li { margin-bottom: 8px; }
+  .card li::marker { color: var(--gold); }
+  .card p { margin: 0; font-size: 15px; }
+  .card .dim { color: var(--muted); }
 
-  footer { margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  /* Contact */
+  .contact { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; border-radius: 20px; padding: 44px; margin-top: 72px; }
+  .contact h2 { margin-top: 0; }
+  .contact p { opacity: .85; margin: 0 0 24px; max-width: 600px; }
+  .contact .btn { margin-top: 20px; }
 
-  @media (max-width: 760px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .two { grid-template-columns: 1fr; }
-    header { padding-top: 40px; }
+  footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* Scroll reveal (only when JavaScript is running) */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s, transform .6s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .chip, .cert, .hero-art .sweep { animation: none; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0 92px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .hero-art { opacity: .5; }
+    .photo { order: -1; justify-self: start; max-width: 168px; }
+    .photo .frame span { font-size: 40px; }
+    .stats, .cgrid { grid-template-columns: repeat(2, 1fr); }
+    .stats .stat:last-child { grid-column: 1 / -1; }
+    .about, .three, .tools { grid-template-columns: 1fr; }
+    .contact { padding: 28px; }
+    #themeBtn b { display: none; }
+  }
+  @media (max-width: 520px) {
+    .cgrid { grid-template-columns: 1fr; }
   }
   @media print {
-    body { background: #fff; }
-    header { background: #fff; color: var(--ink); padding: 0 0 16px; }
-    .mono, .actions, .filters { display: none; }
-    .licence { border-color: var(--line); }
-    .stats { margin-top: 0; }
-    .cert, .stat { break-inside: avoid; box-shadow: none; }
+    :root, [data-theme="dark"] { --bg: #fff; --surface: #fff; --ink: #10272e; --muted: #4c5c60; --line: #d9d9d9; --brand: #0b4a57; --accent: #0e8a7d; --gold: #8a6212; --gold-soft: #f6ecd6; --tag: #eef2f1; }
+    nav.top, #progress, .actions, .tabs, .filters, .tools, #resultNote, .pill button, .photo::before, .hero-art, .contact .btn { display: none !important; }
+    .hero, .contact { background: #fff !important; color: var(--ink); padding: 0 0 16px; }
+    .eyebrow, .pill.gold, .cgrid small { color: var(--gold); }
+    .pill, .cgrid a, .photo .frame { border-color: var(--line); color: var(--ink); background: #fff; }
+    .stats { margin-top: 8px; }
+    .js .reveal { opacity: 1 !important; transform: none !important; }
+    .cert, .stat, details.tl, .card, .grp { break-inside: avoid; box-shadow: none; }
     section { padding-top: 28px; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<div id="progress" aria-hidden="true"></div>
+
+<nav class="top" aria-label="Main">
   <div class="wrap">
-    <div class="id">
-      <div class="mono" aria-hidden="true">AR</div>
-      <div>
-        <h1>Abiya Roy</h1>
-        <p class="role">DHA Licensed Physiotherapist</p>
-        <p class="focus">Musculoskeletal &amp; Sports Rehabilitation · Dry Needling · Antenatal &amp; Postnatal Care</p>
+    <a class="brandmark" href="#top">Abiya Roy<span>.</span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#credentials">Certificates</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="themeBtn" type="button" aria-label="Switch colour mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <b id="themeLabel">Dark</b>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+
+  <svg class="hero-art" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Spine -->
+    <g class="w">
+      <rect x="95"  y="80"  width="30" height="16" rx="6"/>
+      <rect x="106" y="108" width="32" height="16" rx="6"/>
+      <rect x="114" y="136" width="34" height="16" rx="6"/>
+      <rect x="118" y="164" width="36" height="16" rx="6"/>
+      <rect x="115" y="192" width="38" height="16" rx="6"/>
+      <rect x="108" y="220" width="40" height="16" rx="6"/>
+      <rect x="96"  y="248" width="42" height="16" rx="6"/>
+      <rect x="82"  y="276" width="44" height="16" rx="6"/>
+      <rect x="70"  y="304" width="46" height="16" rx="6"/>
+      <rect x="62"  y="332" width="48" height="16" rx="6"/>
+      <rect x="59"  y="360" width="50" height="16" rx="6"/>
+      <rect x="62"  y="388" width="52" height="16" rx="6"/>
+      <rect x="70"  y="416" width="54" height="16" rx="6"/>
+      <rect x="81"  y="444" width="56" height="16" rx="6"/>
+    </g>
+    <path class="g sweep" d="M168 90 C210 180 150 300 120 370 S130 440 150 470"/>
+
+    <!-- Goniometer -->
+    <g class="w">
+      <circle cx="1330" cy="110" r="100"/>
+      <circle cx="1330" cy="110" r="86" stroke-width="8" stroke-dasharray="1.5 9.5" stroke-linecap="butt"/>
+      <line x1="1330" y1="110" x2="1470" y2="110" stroke-width="6"/>
+      <line x1="1330" y1="110" x2="1240" y2="217" stroke-width="6"/>
+    </g>
+    <path class="g" d="M1370 110 A40 40 0 0 1 1304 141"/>
+    <circle class="dot" cx="1330" cy="110" r="6"/>
+
+    <!-- Movement figure with joint markers -->
+    <g class="w" stroke-width="3">
+      <circle cx="1290" cy="250" r="14"/>
+      <path d="M1262 280 H1318 M1290 266 V360 M1274 362 H1306"/>
+      <path d="M1318 280 L1350 250 L1372 215"/>
+      <path d="M1262 280 L1245 318 L1250 355"/>
+      <path d="M1306 362 L1335 400 L1325 450"/>
+      <path d="M1274 362 L1262 410 L1255 460"/>
+    </g>
+    <g class="dot">
+      <circle cx="1262" cy="280" r="4"/><circle cx="1318" cy="280" r="4"/>
+      <circle cx="1350" cy="250" r="4"/><circle cx="1245" cy="318" r="4"/>
+      <circle cx="1274" cy="362" r="4"/><circle cx="1306" cy="362" r="4"/>
+      <circle cx="1335" cy="400" r="4"/><circle cx="1262" cy="410" r="4"/>
+    </g>
+    <path class="g sweep" d="M1372 215 A85 85 0 0 1 1403 280"/>
+    <path class="g sweep" d="M1325 450 A52 52 0 0 0 1385 414"/>
+  </svg>
+
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i> Practising in Dubai, UAE</span>
+      <h1>Abiya Roy</h1>
+      <p class="role">DHA Licensed Physiotherapist</p>
+      <p class="focus">Musculoskeletal &amp; Sports Rehabilitation · Dry Needling · Antenatal &amp; Postnatal Care</p>
+      <div class="idrow">
+        <span class="pill gold">DHA Unique ID: 25748870 <button type="button" id="copyId">Copy</button></span>
+        <span class="pill">Al Qusais, Dubai</span>
+        <span class="pill">English · Hindi · Malayalam</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#credentials">View certificates</a>
+        <a class="btn" href="Abiya_Roy_Physiotherapist_CV.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
     </div>
-    <span class="licence">DHA Unique ID: 25748870 · Dubai, United Arab Emirates</span>
-    <div class="actions">
-      <a class="btn" href="#certificates">View certificates</a>
-      <a class="btn ghost" href="Abiya_Roy_Physiotherapist_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-      <a class="btn ghost" href="mailto:abiyaroy01@gmail.com">Email</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/abiya-roy-a964761b9/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="photo">
+      <div class="frame" id="photoFrame"><span aria-hidden="true">AR</span></div>
+    </div>
+    <div class="cgrid" aria-label="Contact details">
+      <a href="tel:+971569530467"><small>Call</small><b>+971 56 953 0467</b></a>
+      <a href="https://wa.me/971569530467" target="_blank" rel="noopener"><small>WhatsApp</small><b>Message on WhatsApp</b></a>
+      <a href="mailto:abiyaroy01@gmail.com"><small>Email</small><b>abiyaroy01@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/abiya-roy-a964761b9/" target="_blank" rel="noopener"><small>LinkedIn</small><b>abiya-roy-a964761b9</b></a>
     </div>
   </div>
 </header>
@@ -160,80 +386,198 @@
 <main class="wrap">
 
   <div class="stats">
-    <div class="stat"><b id="statCount">17</b><span>CPD certificates on record</span></div>
-    <div class="stat"><b id="statDha">35.5</b><span>DHA-accredited CPD points</span></div>
-    <div class="stat"><b>May 2027</b><span>AHA BLS Provider valid until</span></div>
+    <div class="stat"><b id="statCount" data-count="17">17</b><span>CPD certificates on record</span></div>
+    <div class="stat"><b id="statDha" data-count="35.5">35.5</b><span>DHA-accredited CPD points</span></div>
     <div class="stat"><b>Since 2020</b><span>Clinical practice, UAE and India</span></div>
   </div>
 
-  <section>
-    <h2>Profile</h2>
-    <p class="summary">
-      DHA Licensed Physiotherapist practising at Ojas Physiotherapy &amp; Rehab, Dubai, with clinical experience since 2020
-      across outpatient physiotherapy, rehabilitation and diabetes care in the UAE and India. Clinical work covers
-      musculoskeletal and sports injuries, post-surgical and stroke rehabilitation, spinal pain, and antenatal and
-      postnatal physiotherapy, supported by continuing education accredited by the Dubai Health Authority,
-      the Department of Health and Emirates Health Services.
-    </p>
-    <div class="chips">
-      <span class="chip">Musculoskeletal Physiotherapy</span>
-      <span class="chip">Sports Injury Rehabilitation</span>
-      <span class="chip">Post-surgical Rehabilitation</span>
-      <span class="chip">Stroke Rehabilitation</span>
-      <span class="chip">Spinal Pain Management</span>
-      <span class="chip">Antenatal &amp; Postnatal Physiotherapy</span>
-      <span class="chip">Manual Therapy</span>
-      <span class="chip">Myofascial Release</span>
-      <span class="chip">Dry Needling</span>
-      <span class="chip">Kinesio Taping</span>
-      <span class="chip">Shockwave Therapy (ESWT)</span>
-      <span class="chip">Electrotherapy (TENS, IFT, Ultrasound)</span>
-      <span class="chip">Mechanical Traction</span>
-      <span class="chip">Therapeutic Exercise Prescription</span>
-      <span class="chip">Clinical Documentation (DHA Standards)</span>
-    </div>
-  </section>
-
-  <section id="certificates">
-    <h2>CPD courses and certificates</h2>
-    <p class="lead">
-      Newest first. Each card shows the issuing body, credits awarded and the accreditation or verification
-      reference. Gold-edged cards carry Dubai Health Authority CPD points.
-    </p>
-    <div class="filters" id="filters" role="group" aria-label="Filter certificates by category"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section>
-    <h2>Experience and education</h2>
-    <div class="two" style="margin-top:20px">
+  <section id="about" class="reveal">
+    <span class="kicker">About</span>
+    <h2>Evidence-based care that restores function</h2>
+    <div class="about" style="margin-top:20px">
       <div>
-        <div class="job">
-          <h3>Physiotherapist, Ojas Physiotherapy &amp; Rehab</h3>
-          <div class="when">Al Qusais, Dubai · January 2024 to present</div>
-          <p>Outpatient assessment and treatment of musculoskeletal, orthopaedic, sports, spinal and neurological conditions; post-surgical and stroke rehabilitation; antenatal and postnatal physiotherapy; documentation to DHA standards.</p>
-        </div>
-        <div class="job">
-          <h3>Physiotherapist, Anew Physiocare</h3>
-          <div class="when">Malakkallu, Kerala, India · February 2023 to July 2023</div>
-          <p>Individualised treatment plans using therapeutic exercise, modalities and manual techniques; assistive equipment selection; patient education on home exercise programmes.</p>
-        </div>
-        <div class="job">
-          <h3>Physiotherapist, Diamond Health Care and Best Aide Diabetes Care</h3>
-          <div class="when">Vadakara, Kerala, India · December 2020 to December 2022</div>
-          <p>Assessment and treatment of movement impairments; exercise prescription, lifestyle guidance and patient education in a diabetes care setting.</p>
-        </div>
+        <p class="sum">
+          DHA Licensed Physiotherapist with clinical experience since 2020 across outpatient physiotherapy,
+          rehabilitation and diabetes care settings in the UAE and India, currently practising at
+          Ojas Physiotherapy &amp; Rehab, Dubai.
+        </p>
+        <p>
+          Skilled in musculoskeletal and sports injury rehabilitation, post-surgical rehabilitation, spinal pain
+          management, and antenatal and postnatal physiotherapy. Experienced with manual therapy, myofascial
+          release, dry needling, kinesio taping, and electrotherapy modalities including TENS, IFT, ultrasound and
+          shockwave therapy.
+        </p>
+        <p>
+          Certified Diabetic Educator and BLS certified, committed to evidence-based, patient-centered care that
+          restores function and quality of life, supported by continuing education accredited by the Dubai Health
+          Authority, the Department of Health and Emirates Health Services.
+        </p>
       </div>
-      <aside class="panel">
-        <h3>Education</h3>
-        <p>Bachelor of Physiotherapy (BPT), 2015 to 2019<br>Lourde Institute of Allied Health Sciences, Kerala University of Health Sciences (KUHS), India</p>
-        <h3>Clinical internships</h3>
-        <p>Ceeyam Hospital, Vadakara (3 months)<br>Baby Memorial Hospital, Calicut (2 months)<br>Lourde Hospital, Taliparamba (1 month)</p>
-        <h3>Languages</h3>
-        <p>English, Hindi, Malayalam</p>
+      <aside class="card">
+        <dl class="facts">
+          <div><dt>Licence</dt><dd>Dubai Health Authority (DHA)<br>Unique ID 25748870</dd></div>
+          <div><dt>Current role</dt><dd>Physiotherapist, Ojas Physiotherapy &amp; Rehab</dd></div>
+          <div><dt>Based in</dt><dd>Al Qusais, Dubai, UAE</dd></div>
+          <div><dt>Experience</dt><dd>Clinical practice since 2020</dd></div>
+          <div><dt>Qualification</dt><dd>Bachelor of Physiotherapy (BPT), KUHS</dd></div>
+          <div><dt>Languages</dt><dd>English, Hindi, Malayalam</dd></div>
+        </dl>
       </aside>
     </div>
   </section>
+
+  <section id="journey" class="reveal">
+    <span class="kicker">Career journey</span>
+    <h2>From Kerala to Dubai</h2>
+    <p class="lead">The full career story, most recent first. Select any step to open or close the details.</p>
+    <div class="timeline">
+
+      <details class="tl now" open>
+        <summary>
+          <span class="tl-when">17 January 2024 to present</span>
+          <span class="tl-title">Physiotherapist <span class="badge">Current</span></span>
+          <span class="tl-org">Ojas Physiotherapy &amp; Rehab · Al Qusais, Dubai, United Arab Emirates</span>
+        </summary>
+        <div class="tl-body"><ul>
+          <li>Assess, diagnose and treat outpatients with musculoskeletal, orthopaedic, sports, spinal and neurological conditions, including neck and back pain, sciatica, knee pain, frozen shoulder, rotator cuff injuries, tennis and golfer's elbow, plantar fasciitis, scoliosis and postural problems.</li>
+          <li>Deliver post-surgical and stroke rehabilitation programmes focused on restoring mobility, strength, coordination and functional independence.</li>
+          <li>Apply manual therapy, myofascial release, PNF, dry needling, kinesio taping and individualized exercise therapy based on clinical findings and evidence-based protocols.</li>
+          <li>Use electrotherapy and modalities including TENS, interferential therapy, ultrasound therapy, shockwave therapy, and mechanical lumbar and cervical traction for pain relief and tissue healing.</li>
+          <li>Provide antenatal and postnatal physiotherapy to manage pregnancy-related discomfort and support postpartum recovery.</li>
+          <li>Educate patients on posture, ergonomics, injury prevention and home exercise programmes to maintain long-term results.</li>
+          <li>Collaborate with the multidisciplinary team and maintain accurate clinical documentation in line with DHA standards.</li>
+        </ul></div>
+      </details>
+
+      <details class="tl">
+        <summary>
+          <span class="tl-when">February 2023 to July 2023</span>
+          <span class="tl-title">Physiotherapist</span>
+          <span class="tl-org">Anew Physiocare · Malakkallu, Kerala, India</span>
+        </summary>
+        <div class="tl-body"><ul>
+          <li>Assessed patients and delivered holistic, individualized physiotherapy treatment plans to achieve the best possible clinical outcomes.</li>
+          <li>Enhanced patient function and independence by selecting and modifying standard and assistive equipment to suit individual patient needs.</li>
+          <li>Applied therapeutic exercise, therapeutic modalities and manual techniques to reduce pain and improve mobility, strength and flexibility.</li>
+          <li>Built patient trust and treatment adherence through clear, compassionate communication and patient education on home exercise programmes.</li>
+        </ul></div>
+      </details>
+
+      <details class="tl">
+        <summary>
+          <span class="tl-when">December 2020 to December 2022</span>
+          <span class="tl-title">Physiotherapist</span>
+          <span class="tl-org">Diamond Health Care and Best Aide Diabetes Care · Vadakara, Kerala, India</span>
+        </summary>
+        <div class="tl-body"><ul>
+          <li>Assessed, diagnosed and treated patients presenting with a range of physical conditions and movement impairments.</li>
+          <li>Designed and reviewed exercise and movement programmes to improve function, physical health and quality of life.</li>
+          <li>Supported patients in a diabetes care setting through exercise prescription, lifestyle guidance and patient education.</li>
+          <li>Upheld patient rights, dignity and confidentiality in line with regulatory and professional standards.</li>
+        </ul></div>
+      </details>
+
+      <details class="tl">
+        <summary>
+          <span class="tl-when">Clinical internships · 6 months</span>
+          <span class="tl-title">Physiotherapy Intern</span>
+          <span class="tl-org">Three hospitals across Kerala, India</span>
+        </summary>
+        <div class="tl-body"><ul>
+          <li>Ceeyam Hospital, Vadakara, Kerala (3 months)</li>
+          <li>Baby Memorial Hospital, Calicut, Kerala (2 months)</li>
+          <li>Lourde Hospital, Taliparamba, Kerala (1 month)</li>
+        </ul></div>
+      </details>
+
+      <details class="tl">
+        <summary>
+          <span class="tl-when">2015 to 2019</span>
+          <span class="tl-title">Bachelor of Physiotherapy (BPT)</span>
+          <span class="tl-org">Lourde Institute of Allied Health Sciences · Kerala University of Health Sciences (KUHS), India</span>
+        </summary>
+        <div class="tl-body"><ul>
+          <li>International Study Programme with Adventist University of Health Sciences, Florida, USA (February to March 2018).</li>
+          <li>Chartered Society of Physiotherapy Teachers National Conference (May 2018).</li>
+        </ul></div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="expertise" class="reveal">
+    <span class="kicker">Expertise</span>
+    <h2>Clinical skills and competencies</h2>
+    <p class="lead">Every skill is shown below. Select a group to focus on one area.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Skill groups"></div>
+    <div id="skillPanel" role="tabpanel"></div>
+  </section>
+
+  <section id="credentials" class="reveal">
+    <span class="kicker">Credentials</span>
+    <h2>Licences, certifications and CPD</h2>
+    <p class="lead">Professional licence and certifications, followed by every CPD certificate on record with its accreditation or verification reference.</p>
+
+    <div class="lic">
+      <div>DHA Licensed Physiotherapist<small>Dubai Health Authority · Unique ID 25748870</small></div>
+      <div>Certified Pregnancy &amp; Post Natal Rehab Therapist<small>RIIHSR with Pelvicare · Online</small></div>
+      <div>Certified Dry Needling Practitioner</div>
+      <div>Therapeutic Taping</div>
+      <div>Certified Diabetic Educator</div>
+      <div>Basic Life Support (BLS)<small>American Heart Association · Valid until May 2027</small></div>
+    </div>
+
+    <h3 class="sub">CPD courses and certificates</h3>
+    <p class="lead" style="margin-bottom:18px">Gold-edged cards carry Dubai Health Authority CPD points. Search, filter by category, or select a year.</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search by course, provider or reference" aria-label="Search certificates">
+      <div class="years" id="years" role="group" aria-label="Filter certificates by year"></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter certificates by category"></div>
+    <p id="resultNote" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="education" class="reveal">
+    <span class="kicker">Education and development</span>
+    <h2>Training behind the practice</h2>
+    <div class="three" style="margin-top:20px">
+      <div class="card">
+        <h3>Education</h3>
+        <p><b>Bachelor of Physiotherapy (BPT)</b>, 2015 to 2019</p>
+        <p class="dim">Lourde Institute of Allied Health Sciences, affiliated to Kerala University of Health Sciences (KUHS), India</p>
+      </div>
+      <div class="card">
+        <h3>Clinical internships</h3>
+        <ul>
+          <li>Ceeyam Hospital, Vadakara (3 months)</li>
+          <li>Baby Memorial Hospital, Calicut (2 months)</li>
+          <li>Lourde Hospital, Taliparamba (1 month)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Conferences and programmes</h3>
+        <ul>
+          <li>International Study Programme with Adventist University of Health Sciences, Florida, USA (Feb to Mar 2018)</li>
+          <li>Chartered Society of Physiotherapy Teachers, National Conference (May 2018)</li>
+          <li>Physio 2020 International Physiotherapy Conference, JDT Islam Orphanage and Educational Institutions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <span class="kicker" style="color:#e2ba6a">Contact</span>
+    <h2>Let's talk</h2>
+    <p>Based in Al Qusais, Dubai. Reach out by phone, WhatsApp or email, or download the full CV.</p>
+    <div class="cgrid">
+      <a href="tel:+971569530467"><small>Call</small><b>+971 56 953 0467</b></a>
+      <a href="https://wa.me/971569530467" target="_blank" rel="noopener"><small>WhatsApp</small><b>Message on WhatsApp</b></a>
+      <a href="mailto:abiyaroy01@gmail.com"><small>Email</small><b>abiyaroy01@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/abiya-roy-a964761b9/" target="_blank" rel="noopener"><small>LinkedIn</small><b>abiya-roy-a964761b9</b></a>
+    </div>
+    <a class="btn primary" href="Abiya_Roy_Physiotherapist_CV.pdf" target="_blank" rel="noopener">Download full CV (PDF)</a>
+  </div>
 
 </main>
 
@@ -245,9 +589,18 @@
 </footer>
 
 <script>
+/* ==================================================================
+   EASY EDITS
+   ------------------------------------------------------------------
+   PROFILE PHOTO: put the image file next to this page and type its
+   name between the quotes, for example "profile.jpg".
+   Leave it as "" to keep the blank frame.
+   ================================================================== */
+const PROFILE_PHOTO = "";
+
 /* ------------------------------------------------------------------
    TO ADD A CERTIFICATE: copy one block below, edit the values, save.
-   d      = date as YYYY-MM-DD (used only for sorting, newest first)
+   d      = date as YYYY-MM-DD (used for sorting and the year chart)
    cat    = one of the names in CATEGORIES
    dha    = DHA CPD points as a number (0 if none); feeds the total
    file   = file name inside the "certificates" folder ("" hides the button)
@@ -381,16 +734,82 @@ const CERTS = [
     verify: "", file: "bls-trauma-care-2022.jpg" }
 ];
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const grid = document.getElementById("grid");
-const filters = document.getElementById("filters");
-let active = "All";
+/* Skill groups shown in the Expertise section.
+   The "All" tab is created automatically from these groups. */
+const SKILLS = {
+  "Clinical areas": ["Musculoskeletal Physiotherapy", "Orthopaedic Rehabilitation", "Sports Injury Rehabilitation", "Post-surgical Rehabilitation", "Stroke Rehabilitation", "Spinal Pain Management", "Antenatal & Postnatal Physiotherapy", "Diabetes Education"],
+  "Hands-on techniques": ["Manual Therapy", "Myofascial Release", "Dry Needling", "Kinesio Taping", "PNF", "Therapeutic Exercise Prescription", "Postural Assessment & Correction"],
+  "Modalities": ["TENS", "Interferential Therapy (IFT)", "Ultrasound Therapy", "Shockwave Therapy (ESWT)", "Mechanical Lumbar & Cervical Traction"],
+  "Conditions treated": ["Neck and back pain", "Sciatica", "Knee pain", "Frozen shoulder", "Rotator cuff injuries", "Tennis and golfer's elbow", "Plantar fasciitis", "Scoliosis", "Postural problems"],
+  "Professional practice": ["Patient Assessment & Diagnosis", "Clinical Documentation (DHA Standards)", "Home Exercise Programmes", "Ergonomic Advice", "Multidisciplinary Collaboration", "Basic Life Support (BLS)"]
+};
 
-function card(c) {
+/* ================== nothing below needs editing ================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const root = document.documentElement;
+
+/* Profile photo */
+if (PROFILE_PHOTO) {
+  const img = new Image();
+  img.alt = "Abiya Roy, DHA Licensed Physiotherapist";
+  img.onload = () => { $("photoFrame").innerHTML = ""; $("photoFrame").appendChild(img); };
+  img.src = PROFILE_PHOTO;
+}
+
+/* Light and dark mode */
+function paintTheme() {
+  const dark = root.getAttribute("data-theme") === "dark";
+  $("themeLabel").textContent = dark ? "Light" : "Dark";
+  $("themeBtn").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+$("themeBtn").addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("ar-theme", next); } catch (e) {}
+  paintTheme();
+});
+paintTheme();
+
+/* Copy DHA ID */
+$("copyId").addEventListener("click", e => {
+  const b = e.currentTarget;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); };
+  try { navigator.clipboard.writeText("25748870").then(done, () => {}); } catch (err) {}
+});
+
+/* Expertise tabs, with an "All" tab that shows every group */
+let activeSkill = "All";
+const chipRow = list => `<div class="chips">${list.map((s, i) =>
+  `<span class="chip" style="animation-delay:${Math.min(i, 10) * 35}ms">${esc(s)}</span>`).join("")}</div>`;
+
+function renderSkills() {
+  const names = Object.keys(SKILLS);
+  const total = names.reduce((t, k) => t + SKILLS[k].length, 0);
+  $("tabs").innerHTML = ["All", ...names].map(k => {
+    const n = k === "All" ? total : SKILLS[k].length;
+    return `<button type="button" role="tab" aria-selected="${k === activeSkill}" data-k="${esc(k)}">${esc(k)} (${n})</button>`;
+  }).join("");
+  $("skillPanel").innerHTML = activeSkill === "All"
+    ? names.map(k => `<div class="grp"><h3>${esc(k)}</h3>${chipRow(SKILLS[k])}</div>`).join("")
+    : chipRow(SKILLS[activeSkill]);
+}
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  activeSkill = b.dataset.k;
+  renderSkills();
+});
+renderSkills();
+
+/* Certificates: search, category filter, year filter */
+let cat = "All", year = "All", q = "";
+
+function card(c, i) {
   const links = [];
   if (c.file) links.push(`<a href="certificates/${esc(c.file)}" target="_blank" rel="noopener">View certificate</a>`);
   if (c.verify) links.push(`<a href="${esc(c.verify)}" target="_blank" rel="noopener">Verify with issuer</a>`);
-  return `<article class="cert${c.dha ? " dha" : ""}">
+  return `<article class="cert${c.dha ? " dha" : ""}" style="animation-delay:${Math.min(i, 8) * 40}ms">
     <span class="cat">${esc(c.cat)}</span>
     <h3>${esc(c.title)}</h3>
     <p class="prov">${esc(c.provider)}</p>
@@ -403,29 +822,106 @@ function card(c) {
   </article>`;
 }
 
-function render() {
+function renderCerts() {
+  const needle = q.trim().toLowerCase();
   const list = CERTS
-    .filter(c => active === "All" || c.cat === active)
+    .filter(c => cat === "All" || c.cat === cat)
+    .filter(c => year === "All" || c.d.slice(0, 4) === year)
+    .filter(c => !needle || [c.title, c.provider, c.ref, c.credits, c.cat, c.date].join(" ").toLowerCase().includes(needle))
     .sort((a, b) => b.d.localeCompare(a.d));
-  grid.innerHTML = list.map(card).join("");
-  filters.innerHTML = ["All", ...CATEGORIES].map(name => {
+
+  $("grid").innerHTML = list.length
+    ? list.map(card).join("")
+    : `<p class="empty">No certificates match these filters.</p>`;
+
+  $("filters").innerHTML = ["All", ...CATEGORIES].map(name => {
     const n = name === "All" ? CERTS.length : CERTS.filter(c => c.cat === name).length;
-    return `<button type="button" data-cat="${esc(name)}" aria-pressed="${name === active}">${esc(name)} (${n})</button>`;
+    return `<button type="button" data-cat="${esc(name)}" aria-pressed="${name === cat}">${esc(name)} (${n})</button>`;
   }).join("");
+
+  const counts = {};
+  CERTS.forEach(c => { const y = c.d.slice(0, 4); counts[y] = (counts[y] || 0) + 1; });
+  const max = Math.max(...Object.values(counts));
+  $("years").innerHTML = Object.keys(counts).sort().map(y =>
+    `<button type="button" data-year="${y}" aria-pressed="${y === year}" title="${counts[y]} in ${y}">
+       <span>${counts[y]}</span><i style="height:${Math.round(8 + 34 * counts[y] / max)}px"></i>${y}
+     </button>`).join("");
+
+  const filtered = cat !== "All" || year !== "All" || needle;
+  $("resultNote").innerHTML = `Showing ${list.length} of ${CERTS.length} certificates` +
+    (filtered ? ` · <button type="button" id="clearAll">Clear filters</button>` : "");
 }
 
-filters.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  active = b.dataset.cat;
-  render();
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cat = b.dataset.cat; renderCerts();
 });
+$("years").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  year = year === b.dataset.year ? "All" : b.dataset.year; renderCerts();
+});
+$("search").addEventListener("input", e => { q = e.target.value; renderCerts(); });
+$("resultNote").addEventListener("click", e => {
+  if (e.target.id !== "clearAll") return;
+  cat = "All"; year = "All"; q = ""; $("search").value = ""; renderCerts();
+});
+renderCerts();
 
-document.getElementById("statCount").textContent = CERTS.length;
-document.getElementById("statDha").textContent =
-  Math.round(CERTS.reduce((t, c) => t + (c.dha || 0), 0) * 10) / 10;
+/* Headline numbers, calculated from the list and counted up on view */
+const totalDha = Math.round(CERTS.reduce((t, c) => t + (c.dha || 0), 0) * 10) / 10;
+$("statCount").dataset.count = CERTS.length;
+$("statDha").dataset.count = totalDha;
+$("statCount").textContent = CERTS.length;
+$("statDha").textContent = totalDha;
 
-render();
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el) {
+  const end = parseFloat(el.dataset.count), dec = end % 1 ? 1 : 0, t0 = performance.now();
+  (function step(t) {
+    const p = Math.min((t - t0) / 1100, 1), eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (end * eased).toFixed(dec);
+    if (p < 1) requestAnimationFrame(step); else el.textContent = end;
+  })(t0);
+}
+
+/* Scroll reveal, counters, nav highlight, progress bar */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    io.unobserve(en.target);
+  }), { threshold: 0.08 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  if (!calm) {
+    const co = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      countUp(en.target); co.unobserve(en.target);
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
+  }
+
+  const navLinks = [...document.querySelectorAll("#navlinks a")];
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    navLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  $("progress").style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+}, { passive: true });
+
+/* Show everything when printing or saving as PDF */
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll("details.tl").forEach(d => d.open = true);
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  activeSkill = "All"; renderSkills();
+});
 </script>
 </body>
 </html>
